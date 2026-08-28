@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Nikah Invitation | Shifa Shaikh & Raziual Lari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-cream: #f5dfad;
+            --bg-card: #fff0c7;
+            --maroon: #680915;
+            --maroon-dark: #451d22;
+            --gold: #c28b3c;
+            --gold-light: #efd58a;
+            --text-dark: #3e1b1e;
+            --text-muted: #735054;
+            --shadow: 0 10px 30px rgba(164, 20, 36, 0.12);
+            --border-gold: rgba(194, 139, 60, 0.34);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            background-color: transparent;
+            position: relative;
+            overflow: clip;
+        }
+
+        /* Falling Flower Petals */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: #8b1824;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ---------------- ENVELOPE SCREEN ---------------- */
+        .envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background: radial-gradient(circle at center, #fff4cf 0%, #e8c77f 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            gap: clamp(24px, 6vh, 54px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+        }
+
+        .envelope-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-50%);
+        }
+
+        .env-header {
+            text-align: center;
+        }
+
+        .env-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .env-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 50px;
+            color: var(--maroon);
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .env-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 330px;
+            height: 220px;
+            background: #ead9ae;
+            box-shadow: 0 15px 35px rgba(110, 19, 29, 0.15);
+            cursor: pointer;
+            animation: envelopeFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.4deg); }
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ead9ae;
+            top: 0;
+            left: 0;
+        }
+
+        .envelope-paper {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 300px;
+            height: 190px;
+            background: #fff7df;
+            border: 1px solid rgba(194, 139, 60, 0.72);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s ease 0.4s;
+            z-index: 2;
+        }
+
+        .envelope-wrapper.open .envelope-paper {
+            transform: translateY(-90px);
+        }
+
+        .paper-monogram {
+            font-family: 'Great Vibes', cursive;
+            font-size: 34px;
+            color: var(--maroon);
+        }
+
+        .paper-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-top: 5px;
+        }
+
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 165px solid transparent;
+            border-right: 165px solid transparent;
+            border-top: 120px solid var(--maroon);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open .envelope-flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 165px solid #ead9ae;
+            border-right: 165px solid #ead9ae;
+            border-bottom: 120px solid #d6bc7a;
+            border-top: 100px solid transparent;
+            z-index: 4;
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 105px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 65px;
+            height: 65px;
+            background: radial-gradient(circle, #8a1924, #50070e);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3), inset 0 0 8px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: -9px;
+            border: 1px solid rgba(179, 139, 77, 0.35);
+            border-radius: 50%;
+            animation: sealPulse 2.4s ease-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            70%, 100% { transform: scale(1.25); opacity: 0; }
+        }
+
+        .wax-seal-inner {
+            width: 48px;
+            height: 48px;
+            border: 1px dashed rgba(212, 175, 55, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-family: 'Great Vibes', cursive;
+            font-size: 20px;
+        }
+
+        .env-footer {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 700;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        /* ---------------- INVITATION BODY & BACKGROUND ---------------- */
+        .invitation-body {
+            padding: 0 20px 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s, transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+            position: relative;
+            background: transparent;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .invitation-body.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .invitation-body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url('invitation-bg.png') center / cover no-repeat;
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: none;
+            z-index: 0;
+            transition: filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .invitation-body.scrolled::before {
+            filter: blur(6px);
+            opacity: 0.35;
+        }
+
+        .invitation-body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* FRONT COVER CARD OVERLAY */
+        .main-card {
+            background: transparent;
+            height: 100vh;
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 24vh;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .inv-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            letter-spacing: 6px;
+            color: #4a1c22;
+            border: 1px solid rgba(110, 19, 29, 0.45);
+            padding: 3px 22px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .inv-tagline {
+            font-size: 16px;
+            font-style: italic;
+            color: #5c353a;
+            max-width: 290px;
+            line-height: 1.5;
+            margin: 0 auto 30px;
+        }
+
+        .couple-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-style: italic;
+            font-weight: 400;
+            color: #4a151b;
+            line-height: 1.05;
+            letter-spacing: 0.5px;
+        }
+
+        .ampersand-sign {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-style: italic;
+            color: #8c5b36;
+            margin: 14px 0;
+            position: relative;
+            display: inline-block;
+            width: 140px;
+        }
+
+        .ampersand-sign::before,
+        .ampersand-sign::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 1px;
+            background: rgba(140, 91, 54, 0.45);
+        }
+
+        .ampersand-sign::before { left: 0; }
+        .ampersand-sign::after { right: 0; }
+
+        .scroll-prompt {
+            position: absolute;
+            bottom: 12vh;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-style: italic;
+            letter-spacing: 1px;
+            color: rgba(92, 53, 58, 0.85);
+        }
+
+        /* ---------------- DETAILS & CARDS ---------------- */
+        .family-card,
+        .countdown-container,
+        .quran-verse,
+        .rsvp-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 28px 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .family-title {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .family-block { margin: 15px 0; }
+        .person-role { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--maroon); font-weight: 600; }
+        .person-name { font-size: 22px; font-weight: 600; color: var(--text-dark); margin: 5px 0; }
+        .parent-info { font-size: 15px; color: var(--text-muted); font-style: italic; }
+
+        .event-section { margin-bottom: 30px; text-align: center; }
+        .event-title { font-family: 'Cinzel', serif; font-size: 24px; color: var(--maroon); margin-bottom: 5px; }
+        .event-tagline { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; }
+
+        .reveal-btn-container { margin: 20px auto; display: flex; justify-content: center; }
+        .reveal-btn {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: linear-gradient(160deg, #fffdf5, #f3e2bb);
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(179, 139, 77, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .reveal-btn span {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--maroon);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .event-details-card {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95);
+        }
+
+        .event-details-card.revealed {
+            max-height: 500px;
+            opacity: 1;
+            transform: scale(1);
+            margin-top: 15px;
+        }
+
+        .detail-box {
+            background: #fff0c7;
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            width: min(220px, 82%);
+            padding: 22px 16px;
+            margin: 12px auto;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .detail-icon { color: var(--gold); margin-bottom: 8px; }
+        .detail-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+        .detail-value-main { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--maroon); margin: 4px 0; }
+        .detail-value-sub { font-size: 14px; color: var(--text-muted); }
+
+        .countdown-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; }
+        .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+        .timer-box { background: #fff2ee; border: 1px solid var(--border-gold); border-radius: 10px; padding: 12px 5px; }
+        .timer-num { font-size: 26px; font-weight: 700; color: var(--maroon); }
+        .timer-unit { font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: 1px; color: var(--text-muted); margin-top: 4px; }
+
+        /* ---------------- A NOTE FOR YOU CARD ---------------- */
+        .note-venue-card {
+            background: #fffbf2;
+            border-radius: 28px;
+            padding: 42px 24px 38px;
+            margin-bottom: 28px;
+            box-shadow: 0 14px 34px rgba(110, 19, 29, 0.12);
+            border: 1px solid rgba(194, 139, 60, 0.28);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-header-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .note-line {
+            height: 1px;
+            width: 50px;
+            background: linear-gradient(to right, transparent, #c28b3c, transparent);
+        }
+
+        .note-diamond {
+            width: 9px;
+            height: 9px;
+            background: #c28b3c;
+            transform: rotate(45deg);
+        }
+
+        .note-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: #7a5056;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .note-quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 54px;
+            line-height: 0.6;
+            color: #efcfc4;
+            text-align: left;
+            padding-left: 8px;
+            margin-bottom: 12px;
+        }
+
+        .note-quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            font-style: italic;
+            line-height: 1.55;
+            color: #3e1b1e;
+            max-width: 320px;
+            margin: 0 auto 22px;
+        }
+
+        .note-couple-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 44px;
+            color: #9d753b;
+            margin: 16px 0 6px;
+            line-height: 1.2;
+        }
+
+        .note-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: #8c6a6f;
+        }
+
+        /* ---------------- MEHENDI VENUE CARD ---------------- */
+        .venue-card {
+            background: var(--maroon);
+            border-radius: 16px;
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .venue-icon-circle {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: #d4af37;
+        }
+
+        .venue-title {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .venue-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .venue-address {
+            font-size: 14px;
+            opacity: 0.88;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #d4af37;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-maps:hover {
+            background: #d4af37;
+            color: var(--maroon);
+        }
+
+        .rsvp-title { font-family: 'Cinzel', serif; font-size: 22px; color: var(--maroon); text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; text-align: left; }
+        .form-label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+        .form-input { width: 100%; padding: 12px 15px; border: 1px solid #e0d5c5; border-radius: 8px; font-family: 'Cormorant Garamond', serif; font-size: 16px; background: #fdfaf7; color: var(--text-dark); outline: none; }
+        .attendance-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .toggle-option { border: 1px solid #e0d5c5; padding: 12px 5px; border-radius: 8px; text-align: center; cursor: pointer; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
+        .toggle-option.active { border-color: var(--maroon); background: var(--maroon); color: #fff; }
+        .btn-submit { width: 100%; background: var(--gold); color: #fff; border: none; padding: 14px; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; font-weight: 600; }
+
+        .arabic-text { font-family: 'Amiri', serif; font-size: 20px; line-height: 2.2; color: var(--maroon); margin: 15px 0; direction: rtl; }
+        .translation-text { font-size: 14px; font-style: italic; color: var(--text-muted); line-height: 1.6; }
+        .verse-ref { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-top: 12px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="petals-container" id="petals"></div>
+
+        <!-- Envelope Screen -->
+        <div class="envelope-screen" id="envelopeScreen">
+            <div class="env-header">
+                <div class="env-subtitle">A Nikah Invitation</div>
+                <div class="env-names">Shifa Shaikh & Raziual Lari</div>
+                <div class="env-date">27 . 01 . 2027</div>
+            </div>
+
+            <div class="envelope-wrapper" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-paper">
+                    <div class="paper-monogram">S & R</div>
+                    <div class="paper-date">27 . 01 . 2027</div>
+                </div>
+                <div class="envelope-flap-top"></div>
+                <div class="envelope-pocket"></div>
+                <div class="wax-seal" id="waxSeal">
+                    <div class="wax-seal-inner">S R</div>
+                </div>
+            </div>
+
+            <div class="env-footer">
+                <i data-lucide="chevron-down" style="width: 18px; margin: 0 auto 4px;"></i>
+                <div>PLEASE OPEN</div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="invitation-body" id="invitationBody">
+
+            <!-- Front Invitation Overlay -->
+            <div class="main-card">
+                <div class="inv-badge">NIKAH</div>
+                
+                <p class="inv-tagline">
+                    Together with our families we joyfully invite you to celebrate our Nikah
+                </p>
+
+                <div class="couple-name">Shifa Shaikh</div>
+                <div class="ampersand-sign">&</div>
+                <div class="couple-name">Raziual Lari</div>
+
+                <div class="scroll-prompt">
+                    Scroll to discover more
+                </div>
+            </div>
+
+            <!-- Family Blessings -->
+            <div class="family-card">
+                <div class="family-title">With the Blessings of Our Beloved Families</div>
+                
+                <div class="family-block">
+                    <div class="person-role">THE BRIDE</div>
+                    <div class="person-name">Shifa Shaikh</div>
+                    <div class="parent-info">D/O Riyasat Nizamuddin Ali Shaikh</div>
+                </div>
+
+                <div style="color: var(--gold); margin: 15px 0;">
+                    <i data-lucide="heart" style="width: 14px;"></i>
+                </div>
+
+                <div class="family-block">
+                    <div class="person-role">THE GROOM</div>
+                    <div class="person-name">Raziual Lari</div>
+                    <div class="parent-info">S/O Haji Iqbal Hafeez Lari</div>
+                </div>
+            </div>
+
+            <!-- Nikah Ceremony -->
+            <div class="event-section">
+                <div class="event-title">Nikah Day</div>
+                <div class="event-tagline">WEDDING CEREMONY</div>
+                <div class="reveal-btn-container">
+                    <div class="reveal-btn" onclick="toggleReveal('nikahDetails', this)">
+                        <i data-lucide="sparkle" style="color: var(--gold); width: 22px;"></i>
+                        <span>REVEAL</span>
+                    </div>
+                </div>
+
+                <div class="event-details-card" id="nikahDetails">
+                    <div class="detail-box">
+                        <i data-lucide="calendar" class="detail-icon"></i>
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value-main">27</div>
+                        <div class="detail-value-sub">Wednesday, January 2027</div>
+                    </div>
+                    <div class="detail-box">
+                        <i data-lucide="clock" class="detail-icon"></i>
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value-main">7:30 PM</div>
+                        <div class="detail-value-sub">until 11:30 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mehendi Celebration -->
+            <div class="event-section">
+                <div class="event-title">Mehendi Night</div>
+                <div class="event-tagline">CELEBRATION</div>
+                <div class="reveal-btn-container">
+                    <div class="reveal-btn" onclick="toggleReveal('mehendiDetails', this)">
+                        <i data-lucide="sparkle" style="color: var(--gold); width: 22px;"></i>
+                        <span>REVEAL</span>
+                    </div>
+                </div>
+
+                <div class="event-details-card" id="mehendiDetails">
+                    <div class="detail-box">
+                        <i data-lucide="calendar" class="detail-icon"></i>
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value-main">26</div>
+                        <div class="detail-value-sub">Tuesday, January 2027</div>
+                    </div>
+                    <div class="detail-box">
+                        <i data-lucide="clock" class="detail-icon"></i>
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value-main">5:00 PM</div>
+                        <div class="detail-value-sub">until 9:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-container">
+                <div class="countdown-title">Counting Down to the Big Day</div>
+                <div class="timer-grid">
+                    <div class="timer-box">
+                        <div class="timer-num" id="days">00</div>
+                        <div class="timer-unit">DAYS</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-num" id="hours">00</div>
+                        <div class="timer-unit">HRS</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-num" id="minutes">00</div>
+                        <div class="timer-unit">MIN</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-num" id="seconds">00</div>
+                        <div class="timer-unit">SEC</div>
+                    </div>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); font-style: italic;">
+                    Wednesday, 27 January 2027 &bull; 7:30 PM
+                </p>
+            </div>
+
+            <!-- Clean "A NOTE FOR YOU" Card (Replacing Wedding Venue Card) -->
+            <div class="note-venue-card">
+                <div class="note-header-ornament">
+                    <div class="note-line"></div>
+                    <div class="note-diamond"></div>
+                    <div class="note-line"></div>
+                </div>
+
+                <div class="note-badge">A NOTE FOR YOU</div>
+
+                <div class="note-quote-mark">“</div>
+
+                <p class="note-quote-text">
+                    With the blessings of Allah and our beloved families, we joyfully invite you to join us as we begin a new chapter of life together.
+                </p>
+
+                <div class="note-couple-name">Raziual & Shifa</div>
+
+                <div class="note-date">27 January 2027</div>
+            </div>
+
+            <!-- Mehendi Venue Card -->
+            <div class="venue-card">
+                <div class="venue-icon-circle">
+                    <i data-lucide="map-pin"></i>
+                </div>
+                <div class="venue-title">Mehendi Venue</div>
+                <div class="venue-name">Taslima Marriage Hall</div>
+                <div class="venue-address">Tayyab Masjid Rd, Gulzar Nagar,<br>Bhiwandi, Maharashtra 421302</div>
+                <a href="https://www.google.com/maps/place/Tayyab+Masjid+Rd,+Gulzar+Nagar,+Bhiwandi,+Maharashtra+421302/@19.3037874,73.0750862,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7bd692f13cef5:0xa854cc584e7674b3!8m2!3d19.3037874!4d73.0750862!16s%2Fg%2F11hbn3m421?entry=ttu&g_ep=EgoyMDI2MDgyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-maps">
+                    <span>Open in Google Maps</span>
+                    <i data-lucide="external-link" style="width: 14px;"></i>
+                </a>
+            </div>
+
+            <!-- Quranic Verse -->
+            <div class="quran-verse">
+                <div class="family-title">A Quranic Blessing</div>
+                <div class="arabic-text">
+                    وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                </div>
+                <p class="translation-text">
+                    "And among His signs is that He created for you mates from among yourselves, that you may find tranquility in them, and He placed between you affection and mercy."
+                </p>
+                <span class="verse-ref">— Surah Ar-Rum 30:21</span>
+            </div>
+
+            <!-- RSVP -->
+            <div class="rsvp-card">
+                <div class="family-title">Kindly Respond</div>
+                <div class="rsvp-title">RSVP</div>
+                <form id="rsvpForm" onsubmit="handleRSVP(event)">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" required class="form-input" placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Will you be attending?</label>
+                        <div class="attendance-toggle">
+                            <div class="toggle-option active" onclick="setAttendance(this)">JOYFULLY ACCEPT</div>
+                            <div class="toggle-option" onclick="setAttendance(this)">REGRETFULLY DECLINE</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message for the Couple (Optional)</label>
+                        <textarea class="form-input" rows="3" placeholder="A note for the couple..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">SEND RSVP</button>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--gold);">WITH LOVE</div>
+                <div class="couple-name" style="font-size: 36px; margin: 5px 0;">Shifa Shaikh & Raziual Lari</div>
+                <p style="font-size: 12px; color: var(--text-muted); font-style: italic;">27 January 2027</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const envelope = document.getElementById('envelope');
+        const envelopeScreen = document.getElementById('envelopeScreen');
+        const invitationBody = document.getElementById('invitationBody');
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                envelopeScreen.classList.add('hidden');
+                invitationBody.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1200);
+        });
+
+        window.addEventListener('scroll', () => {
+            invitationBody.classList.toggle('scrolled', window.scrollY > 30);
+        }, { passive: true });
+
+        function toggleReveal(id, btn) {
+            const detailCard = document.getElementById(id);
+            detailCard.classList.toggle('revealed');
+            if (detailCard.classList.contains('revealed')) {
+                btn.style.opacity = '0.5';
+                btn.style.pointerEvents = 'none';
+            }
+        }
+
+        // Live Countdown calculation targeting Nikah: 27 Jan 2027, 7:30 PM
+        const targetDate = new Date('January 27, 2027 19:30:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const petalsContainer = document.getElementById('petals');
+        const petalCount = 18;
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.width = (Math.random() * 8 + 8) + 'px';
+            petal.style.height = (Math.random() * 12 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            petal.style.animationDelay = (Math.random() * 5) + 's';
+            petalsContainer.appendChild(petal);
+        }
+
+        function setAttendance(element) {
+            const options = element.parentElement.querySelectorAll('.toggle-option');
+            options.forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function handleRSVP(e) {
+            e.preventDefault();
+            alert('Thank you for confirming your presence! We look forward to celebrating with you.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
